@@ -258,7 +258,7 @@ function setView(){
   <div class="add"><label for="addsel">Ajouter un morceau</label><div class="bar" style="padding-top:4px"><select id="addsel" class="in">${opts.length?opts.map(s=>`<option value="${esc(s.id)}">${esc(s.title)}</option>`).join(''):'<option value="">Tous les morceaux sont déjà dedans</option>'}</select><button class="btn acc" data-act="addto" ${opts.length?'':'disabled'}>Ajouter</button><button class="btn" data-act="addall" ${opts.length?'':'disabled'}>Tout ajouter</button></div></div>`;
 }
 function curSong(){if(U.view==='stage'){const x=curSet();return x?song(x.ids[U.pos]):null}return song(U.song)}
-function emptyP(w){const f=w==='paroles'?'lyrics':w==='tablature'?'tab':'notes';return`<div class="empty"><p style="margin:0 0 10px">Pas encore de ${w}.${f==='notes'?'':' Ouvre un lien « Chercher » ci-dessus, copie le texte (Ctrl+C), puis colle-le ici (Ctrl+V) :'}</p><textarea class="in${f==='tab'?' mono':''}" id="qp" data-f="${f}" aria-label="Coller ici" placeholder="Colle ici"></textarea><button class="btn acc" data-act="qpsave">Enregistrer</button></div>`}
+function emptyP(w){const f=w==='paroles'?'lyrics':w==='tablature'?'tab':'notes';return`<div class="empty"><p style="margin:0 0 10px">Pas encore de ${w}.${f==='notes'?'':' Ouvre un lien « Chercher » ci-dessus, copie le texte (Ctrl+C), puis colle-le ici (Ctrl+V) :'}</p><button class="btn acc" data-act="qpclip" style="margin:0 0 10px">Coller le presse-papiers</button><textarea class="in${f==='tab'?' mono':''}" id="qp" data-f="${f}" aria-label="Coller ici" placeholder="Colle ici"></textarea><button class="btn acc" data-act="qpsave">Enregistrer</button></div>`}
 function songView(){
   const stage=U.view==='stage';let x=null,s;
   if(stage){x=curSet();if(!x||!x.ids.length){U.view='sets';return listView()}U.pos=Math.min(Math.max(0,U.pos),x.ids.length-1);s=song(x.ids[U.pos])}else s=song(U.song);
@@ -300,6 +300,18 @@ async function autoAll(){
       ch.forEach((s,j)=>{const o=r.find(x=>x&&String(x.title||'').toLowerCase()===s.title.toLowerCase())||r[j]||{};let hit=false;for(const k of AF){const v=clean(k,o[k]);if(v&&!s[k]){s[k]=v;hit=true}}if(hit){s.auto=true;n++}})}
     if(n)save();
     modal(`<h2>Compléter auto</h2><p>${n} morceau${n>1?'x':''} complété${n>1?'s':''}.${err?' '+esc(err):''} Les infos ajoutées sont à vérifier à l’oreille.</p><div class="acts"><button class="btn acc" data-close>OK</button></div>`);render()});
+}
+
+/* ---------- texte partagé depuis une autre appli ---------- */
+function openShared(txt){
+  const opts=()=>B().songs.slice().sort(sortT).map(s=>`<option value="${esc(s.id)}" ${s.id===U.song?'selected':''}>${esc(s.title)}</option>`).join('')+'<option value="">+ Nouveau morceau…</option>';
+  modal(`<h2>Texte reçu</h2><p class="s">Choisis le morceau où ranger ce texte.</p><form id="shf" class="f"><label for="sh-b">Groupe</label><select class="in" id="sh-b">${BANDS.map(([k,n])=>`<option value="${esc(k)}" ${k===U.band?'selected':''}>${esc(n)}</option>`).join('')}</select><label for="sh-s">Morceau</label><select class="in" id="sh-s">${opts()}</select><input class="in" id="sh-t" placeholder="Titre du nouveau morceau" aria-label="Titre du nouveau morceau" style="margin-top:8px" hidden><label for="sh-f">Ranger dans</label><select class="in" id="sh-f"><option value="lyrics">Paroles</option><option value="tab">Tablature</option><option value="notes">Notes</option></select><label for="sh-x">Texte</label><textarea class="in" id="sh-x">${esc(txt)}</textarea><div class="acts"><button type="button" class="btn" data-close>Annuler</button><button class="btn acc">Enregistrer</button></div></form>`);
+  const tog=()=>{$('#sh-t').hidden=!!$('#sh-s').value};tog();
+  $('#sh-b').onchange=e=>{U.band=e.target.value;$('#sh-s').innerHTML=opts();tog();render()};
+  $('#sh-s').onchange=tog;
+  $('#shf').onsubmit=e=>{e.preventDefault();const t=$('#sh-x').value.replace(/\s+$/,'');if(!t)return;let s=song($('#sh-s').value);
+    if(!s){const ti=$('#sh-t').value.trim();if(!ti){$('#sh-t').focus();return}s=Object.assign(blank(),{id:uid(),title:ti});B().songs.push(s)}
+    const f=$('#sh-f').value;s[f]=t;save();closeModal();stopAll();Object.assign(U,{view:'song',song:s.id,from:'songs',pane:f});render();scrollTo(0,0)};
 }
 
 /* ---------- groupes ---------- */
@@ -452,6 +464,7 @@ const A={
   prev:()=>step(-1),next:()=>step(1),
   qpsave:()=>{const t=$('#qp'),s=curSong();if(s&&t&&t.value.trim()){s[t.dataset.f]=t.value.replace(/\s+$/,'');save();render()}},
   print:()=>openPrint(),
+  qpclip:async()=>{const t=$('#qp');if(!t)return;try{const x=await navigator.clipboard.readText();if(x&&x.trim()){t.value=x;A.qpsave()}else t.focus()}catch(e){t.placeholder='Appui long ici, puis « Coller »';t.focus()}},
   newband:()=>openBand(null),editband:()=>openBand(bandOf(U.band)),
   import:()=>openImport(),
   backup:()=>openBackup(),
@@ -479,6 +492,7 @@ document.addEventListener('keydown',e=>{
   if(U.view==='stage'&&(e.key==='ArrowLeft'||e.key==='PageUp')){e.preventDefault();step(-1)}
 });
 render();
+try{const q=new URLSearchParams(location.search);let t=(q.get('text')||q.get('title')||'').trim();if(t){t=t.replace(/\s*https?:\/\/\S+\s*$/,'').replace(/^["“«]\s*([\s\S]*?)\s*["”»]$/,'$1');try{history.replaceState(null,'',location.pathname)}catch(e){}if(t)openShared(t)}}catch(e){}
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 }
 </script></body></html>
