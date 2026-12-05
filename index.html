@@ -107,6 +107,10 @@ body{background:radial-gradient(130% 55% at 50% -14%,var(--glow),transparent 62%
 .ick:has(input:checked){border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--bg))}
 .ick input{width:20px;height:20px;margin-top:3px;accent-color:var(--acc);flex:none}.ick b{display:block;font:600 18px/1.2 Oswald,sans-serif}
 .ick.dup{opacity:.5;cursor:default}.ick.all{border:0;background:none;padding:6px 2px;font-weight:600}
+.bands{flex-wrap:wrap}.lnkb{border:0;background:none;color:var(--acc2);font-weight:600;padding:0;min-height:32px;cursor:pointer;font-size:inherit}
+.sw{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}.f .swc{position:relative;display:block;margin:0;cursor:pointer}.swc input{position:absolute;opacity:0;width:1px;height:1px}
+.swc span{display:block;width:42px;height:42px;border-radius:50%;background:var(--c);border:3px solid transparent;box-shadow:0 0 0 2px var(--line)}
+.swc input:checked+span{border-color:#fff;box-shadow:0 0 0 2px var(--c),0 0 16px var(--c)}.swc input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
 .stage-on .top{display:none}
 .stage{padding-bottom:120px}
 .stage .crumb{justify-content:space-between;padding-top:4px}
@@ -134,7 +138,8 @@ const HEAD='<!DOCTYPE html>\n<html lang="fr"><head><meta charset="utf-8"><meta n
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
-const BANDS=[['crypt','Crypt','Tribute AC/DC'],['accoufend','Accoufend','Reprises rock']];
+let BANDS=[];
+const COLS=['#e2241a','#1592d6','#2f9e44','#e8590c','#7048e8','#d6336c','#0c8599','#a61e4d'];
 const blank=()=>({title:'',artist:'',bpm:'',key:'',tuning:'',dur:'',lyrics:'',tab:'',notes:''});
 function seed(){
   const t=['Highway to Hell','Back in Black','Thunderstruck','T.N.T.','Hells Bells','Shoot to Thrill','You Shook Me All Night Long','Whole Lotta Rosie','Let There Be Rock','Dirty Deeds Done Dirt Cheap','It\'s a Long Way to the Top','Rock \'n\' Roll Train'];
@@ -145,7 +150,16 @@ if(!S||!S.bands)S=seed();
 try{const l=JSON.parse(localStorage.getItem('repet-data')||'null');if(l&&l.bands&&(l.savedAt||0)>(S.savedAt||0))S=l}catch(e){}
 let U={band:'crypt',view:'songs',song:null,set:null,pos:0,from:'songs',pane:'lyrics',fs:22,ss:3};
 try{Object.assign(U,JSON.parse(localStorage.getItem('repet-ui')||'{}'))}catch(e){}
-U.q='';if(!S.bands[U.band])U.band='crypt';
+function syncBands(){
+  if(!S.bands||typeof S.bands!=='object')S.bands={};
+  if(!Array.isArray(S.list)){S.list=[];const def={crypt:['Crypt','Tribute AC/DC','#e2241a'],accoufend:['Accoufend','Reprises rock','#1592d6']};Object.keys(S.bands).forEach((k,i)=>{const d=def[k];S.list.push({k,n:d?d[0]:k,d:d?d[1]:'',c:d?d[2]:COLS[i%COLS.length]})})}
+  if(!S.list.length)S.list.push({k:uid(),n:'Mon groupe',d:'',c:COLS[0]});
+  S.list.forEach(b=>{if(!S.bands[b.k])S.bands[b.k]={songs:[],setlists:[]}});
+  BANDS=S.list.map(b=>[b.k,b.n,b.d,b.c]);
+}
+const bandOf=k=>S.list.find(b=>b.k===k)||S.list[0];
+function hexRgb(h){const m=String(h||'').replace('#','');return[0,2,4].map(i=>parseInt(m.slice(i,i+2),16)||0)}
+syncBands();U.q='';if(!S.bands[U.band])U.band=BANDS[0][0];
 const root=$('#root');
 const MO=document.createElement('div');MO.className='ov';MO.hidden=true;document.body.appendChild(MO);
 const B=()=>S.bands[U.band];
@@ -208,16 +222,17 @@ function unwake(){try{WL&&WL.release()}catch(e){}WL=null}
 
 /* ---------- vues ---------- */
 function render(){
-  document.documentElement.dataset.band=U.band;document.documentElement.classList.toggle('stage-on',U.view==='stage');
+  document.documentElement.dataset.band=U.band;
+  {const c=bandOf(U.band).c||COLS[0],[r,g,b]=hexRgb(c),st=document.documentElement.style,l=v=>Math.round(v+(255-v)*.35);st.setProperty('--acc',c);st.setProperty('--acc2',`rgb(${l(r)},${l(g)},${l(b)})`);st.setProperty('--glow',`rgba(${r},${g},${b},.42)`)}document.documentElement.classList.toggle('stage-on',U.view==='stage');
   try{localStorage.setItem('repet-ui',JSON.stringify(U))}catch(e){}
   let body;
   if(U.view==='song'||U.view==='stage')body=songView();else if(U.view==='set')body=setView();else body=listView();
-  root.innerHTML=`<header class="top"><div class="wrap"><div class="brand">Carnet de répèt</div><span class="sync" id="sync">${esc(syncMsg)}</span><nav class="bands" aria-label="Groupe">${BANDS.map(([k,n])=>`<button data-band="${k}" class="${k===U.band?'on':''}">${n}</button>`).join('')}</nav><button class="btn sm" data-act="backup">Sauvegarde</button></div></header><main class="wrap${U.view==='stage'?' stage':''}">${body}</main>${U.view==='stage'?stageBar():''}`;
+  root.innerHTML=`<header class="top"><div class="wrap"><div class="brand">Carnet de répèt</div><span class="sync" id="sync">${esc(syncMsg)}</span><nav class="bands" aria-label="Groupe">${BANDS.map(([k,n])=>`<button data-band="${esc(k)}" class="${k===U.band?'on':''}">${esc(n)}</button>`).join('')}<button data-act="newband" aria-label="Créer un groupe" title="Créer un groupe">+</button></nav><button class="btn sm" data-act="backup">Sauvegarde</button></div></header><main class="wrap${U.view==='stage'?' stage':''}">${body}</main>${U.view==='stage'?stageBar():''}`;
 }
 function listView(){
   const b=B(),meta=BANDS.find(x=>x[0]===U.band),n=b.songs.length,k=b.setlists.length;
   if(U.view!=='sets')U.view='songs';
-  const top=`<section class="hero"><h1>${meta[1]}</h1><p>${meta[2]} · ${n} morceau${n>1?'x':''} · ${k} setlist${k>1?'s':''}</p></section><div class="bar"><div class="seg"><button data-view="songs" class="${U.view==='songs'?'on':''}">Morceaux</button><button data-view="sets" class="${U.view==='sets'?'on':''}">Setlists</button></div>`;
+  const top=`<section class="hero"><h1>${esc(meta[1])}</h1><p>${meta[2]?esc(meta[2])+' · ':''}${n} morceau${n>1?'x':''} · ${k} setlist${k>1?'s':''} · <button class="lnkb" data-act="editband">Modifier le groupe</button></p></section><div class="bar"><div class="seg"><button data-view="songs" class="${U.view==='songs'?'on':''}">Morceaux</button><button data-view="sets" class="${U.view==='sets'?'on':''}">Setlists</button></div>`;
   if(U.view==='sets')return top+`<span class="sp"></span><button class="btn acc" data-act="newset">+ Setlist</button></div>${setsRows()}`;
   return top+`<input type="search" id="q" placeholder="Rechercher un titre, un artiste…" aria-label="Rechercher" value="${esc(U.q)}"><button class="btn acc" data-act="new">+ Morceau</button></div><div id="list">${songRows()}</div>`;
 }
@@ -287,6 +302,16 @@ async function autoAll(){
     modal(`<h2>Compléter auto</h2><p>${n} morceau${n>1?'x':''} complété${n>1?'s':''}.${err?' '+esc(err):''} Les infos ajoutées sont à vérifier à l’oreille.</p><div class="acts"><button class="btn acc" data-close>OK</button></div>`);render()});
 }
 
+/* ---------- groupes ---------- */
+function openBand(b){
+  const isNew=!b,cur=b?b.c:COLS[S.list.length%COLS.length];
+  modal(`<h2>${isNew?'Nouveau groupe':'Modifier le groupe'}</h2><form id="bf" class="f"><label for="b-n">Nom du groupe</label><input class="in" id="b-n" name="n" required maxlength="40" value="${esc(b?b.n:'')}" placeholder="ex. Les Amplis Fous"><label for="b-d">Style ou description</label><input class="in" id="b-d" name="d" maxlength="60" value="${esc(b?b.d:'')}" placeholder="ex. Reprises rock français"><label>Couleur</label><div class="sw">${COLS.map((c,i)=>`<label class="swc" style="--c:${c}"><input type="radio" name="c" value="${c}" ${c===cur?'checked':''} aria-label="Couleur ${i+1}"><span></span></label>`).join('')}</div><div class="acts">${!isNew&&S.list.length>1?'<button type="button" class="btn danger" id="bdel">Supprimer le groupe</button><span class="sp"></span>':''}<button type="button" class="btn" data-close>Annuler</button><button class="btn acc">${isNew?'Créer le groupe':'Enregistrer'}</button></div></form>`);
+  $('#bf').onsubmit=e=>{e.preventDefault();const fd=new FormData(e.target),n=String(fd.get('n')||'').trim();if(!n)return;const d=String(fd.get('d')||'').trim(),c=String(fd.get('c')||cur);
+    if(isNew){const k=uid();S.list.push({k,n,d,c});S.bands[k]={songs:[],setlists:[]};U.band=k}else{b.n=n;b.d=d;b.c=c}
+    syncBands();save();closeModal();stopAll();U.view='songs';U.q='';render()};
+  const del=$('#bdel');if(del)del.onclick=()=>{const cnt=S.bands[b.k].songs.length;confirmBox(`Supprimer le groupe « ${b.n} » et ses ${cnt} morceau${cnt>1?'x':''} ? C’est définitif.`,'Supprimer',()=>{S.list=S.list.filter(x=>x!==b);delete S.bands[b.k];syncBands();U.band=BANDS[0][0];save();go({view:'songs'})})};
+}
+
 /* ---------- import de morceaux ---------- */
 async function runArr(prompt){if(!SM&&window.claude&&typeof claude.use==='function'){try{SM=await claude.use('sample')}catch(e){}}if(!SM)throw{code:'unavailable'};const res=await SM(prompt,{modelTier:'default'});const t=String(res&&res.text!=null?res.text:(res||''));const m=t.match(/\[[\s\S]*\]/);if(!m)throw{code:'format'};let r;try{r=JSON.parse(m[0])}catch(e){throw{code:'format'}}return Array.isArray(r)?r:[]}
 function askSearch(q){return'Tu aides un musicien de groupe de reprises rock à remplir son répertoire. Recherche : « '+q+' ».\n'+
@@ -322,7 +347,7 @@ async function exportPdf(mode){
   const x=curSet(),msg=$('#pm');if(!x)return;
   msg.textContent='Préparation du PDF…';
   let J;try{J=await loadPdf()}catch(e){msg.textContent='Impossible de charger le générateur de PDF : vérifie la connexion internet.';return}
-  const doc=new J({unit:'mm',format:'a4'}),W=210,H=297,M=15,col=U.band==='crypt'?[200,35,27]:[19,115,163];
+  const doc=new J({unit:'mm',format:'a4'}),W=210,H=297,M=15,col=hexRgb(bandOf(U.band).c);
   const band=BANDS.find(b=>b[0]===U.band)[1],songs=x.ids.map(song).filter(Boolean);
   const sub=[fdate(x.date),songs.length+' morceau'+(songs.length>1?'x':''),fmt(total(x))].filter(Boolean).join(' · ');
   const head=t=>{doc.setFillColor(col[0],col[1],col[2]);doc.rect(0,0,W,22,'F');doc.setTextColor(255);doc.setFont('helvetica','bold');doc.setFontSize(18);doc.text(doc.splitTextToSize(band+' — '+x.name,W-2*M-60)[0],M,14);doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text(t,W-M,14,{align:'right'});doc.setTextColor(20)};
@@ -402,8 +427,8 @@ function openBackup(){
   $('#cpy').onclick=async()=>{const t=$('#bk');try{await navigator.clipboard.writeText(t.value);$('#cpy').textContent='Copié'}catch(e){t.select();$('#cpy').textContent='Sélectionné : Ctrl+C'}};
   $('#imf').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{let t=String(r.result);const m=t.match(/id="data">([\s\S]*?)<\/script>/);if(m)t=m[1].replace(/\\u003c/g,'<');$('#imt').value=t};r.readAsText(f)};
   $('#imb').onclick=()=>{let o;try{o=JSON.parse($('#imt').value)}catch(e){$('#imm').textContent='Texte illisible : ce n\'est pas une sauvegarde valide.';return}
-    if(!o||!o.bands||!o.bands.crypt||!o.bands.accoufend){$('#imm').textContent='Sauvegarde incomplète (groupes manquants).';return}
-    S=o;save();closeModal();stopAll();U.view='songs';render()};
+    if(!o||!o.bands||typeof o.bands!=='object'){$('#imm').textContent='Sauvegarde incomplète (groupes manquants).';return}
+    S=o;syncBands();if(!S.bands[U.band])U.band=BANDS[0][0];save();closeModal();stopAll();U.view='songs';render()};
 }
 
 /* ---------- actions ---------- */
@@ -427,6 +452,7 @@ const A={
   prev:()=>step(-1),next:()=>step(1),
   qpsave:()=>{const t=$('#qp'),s=curSong();if(s&&t&&t.value.trim()){s[t.dataset.f]=t.value.replace(/\s+$/,'');save();render()}},
   print:()=>openPrint(),
+  newband:()=>openBand(null),editband:()=>openBand(bandOf(U.band)),
   import:()=>openImport(),
   backup:()=>openBackup(),
   autoall:()=>autoAll()
