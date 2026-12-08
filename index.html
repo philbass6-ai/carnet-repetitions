@@ -62,7 +62,8 @@ select.in,.in{width:100%;min-height:44px;border:1px solid var(--line);border-rad
 .grp{display:flex;align-items:center;gap:4px}
 .txt{white-space:pre-wrap;line-height:1.5;padding:18px 0 140px;overflow-wrap:anywhere}
 .tab{font-family:'JetBrains Mono',monospace;white-space:pre;overflow-x:auto;line-height:1.35;padding:18px 0 140px;margin:0}
-.links{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;margin:2px 0 10px}.links a{color:var(--acc2);font-weight:600;min-height:36px;display:inline-flex;align-items:center}
+.links{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:2px 0 10px}.links a{color:var(--acc2);font-weight:600;min-height:36px;display:inline-flex;align-items:center}
+.notice{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 14px;margin:6px 0 10px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:14px}
 .crumb{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--mute)}
 .stagebar{position:fixed;left:0;right:0;bottom:0;background:var(--acc);color:#fff;z-index:5}
 .stagebar .wrap{display:flex;align-items:center;gap:10px;padding-block:8px}
@@ -111,6 +112,7 @@ body{background:radial-gradient(130% 55% at 50% -14%,var(--glow),transparent 62%
 .sw{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}.f .swc{position:relative;display:block;margin:0;cursor:pointer}.swc input{position:absolute;opacity:0;width:1px;height:1px}
 .swc span{display:block;width:42px;height:42px;border-radius:50%;background:var(--c);border:3px solid transparent;box-shadow:0 0 0 2px var(--line)}
 .swc input:checked+span{border-color:#fff;box-shadow:0 0 0 2px var(--c),0 0 16px var(--c)}.swc input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+.ver{font:500 12px Inter,sans-serif;color:var(--mute);margin-left:4px;vertical-align:middle}
 .stage-on .top{display:none}
 .stage{padding-bottom:120px}
 .stage .crumb{justify-content:space-between;padding-top:4px}
@@ -127,7 +129,8 @@ body{background:radial-gradient(130% 55% at 50% -14%,var(--glow),transparent 62%
 @keyframes fla{from{background:var(--acc2);transform:scale(1.35);box-shadow:0 0 42px var(--acc)}}
 @keyframes fl{from{background:var(--acc2);box-shadow:0 0 20px var(--acc)}}
 .stage .txt{line-height:1.6}
-.stagebar{background:rgba(10,9,11,.95);border-top:2px solid var(--acc);box-shadow:0 -6px 28px var(--glow)}
+.stagebar{position:fixed;left:0;right:0;bottom:0;background:rgba(10,9,11,.95);border-top:2px solid var(--acc);box-shadow:0 -6px 28px var(--glow)}
+.stagebar .wrap{display:flex;align-items:center;gap:10px;padding-block:8px}
 .stagebar .btn{background:var(--acc);color:#fff;min-height:62px;font:600 20px Oswald,sans-serif;padding:0 22px;box-shadow:0 0 18px var(--glow)}
 .stagebar .btn:disabled{background:var(--card2);box-shadow:none}
 .nx{color:var(--mute)}.nx b{display:block;font-size:clamp(19px,3vw,30px);color:var(--ink)}
@@ -135,6 +138,7 @@ body{background:radial-gradient(130% 55% at 50% -14%,var(--glow),transparent 62%
 </style></head><body><div id="root"><p style="padding:24px">Chargement…</p></div><script type="application/json" id="data">{"v": 1, "savedAt": 1796462434859, "bands": {"crypt": {"songs": [{"title": "Highway to Hell", "artist": "AC/DC", "bpm": "115", "key": "A", "tuning": "Standard", "dur": "3:28", "lyrics": "", "tab": "", "notes": "", "id": "ltu7d8x2", "auto": true}, {"title": "Back in Black", "artist": "AC/DC", "bpm": "94", "key": "E", "tuning": "Standard", "dur": "4:15", "lyrics": "", "tab": "", "notes": "", "id": "ab0smw24", "auto": true}, {"title": "Thunderstruck", "artist": "AC/DC", "bpm": "134", "key": "B", "tuning": "Standard", "dur": "4:52", "lyrics": "", "tab": "", "notes": "", "id": "4q37llg1", "auto": true}, {"title": "T.N.T.", "artist": "AC/DC", "bpm": "127", "key": "A", "tuning": "Standard", "dur": "3:34", "lyrics": "", "tab": "", "notes": "", "id": "bzpexptt", "auto": true}, {"title": "Hells Bells", "artist": "AC/DC", "bpm": "56", "key": "E", "tuning": "Standard", "dur": "5:12", "lyrics": "", "tab": "", "notes": "", "id": "u7tgmeb8", "auto": true}, {"title": "Shoot to Thrill", "artist": "AC/DC", "bpm": "135", "key": "E", "tuning": "Standard", "dur": "5:17", "lyrics": "", "tab": "", "notes": "", "id": "06bmqkym", "auto": true}, {"title": "You Shook Me All Night Long", "artist": "AC/DC", "bpm": "127", "key": "G", "tuning": "Standard", "dur": "3:30", "lyrics": "", "tab": "", "notes": "", "id": "ja8ngqkb", "auto": true}, {"title": "Whole Lotta Rosie", "artist": "AC/DC", "bpm": "112", "key": "A", "tuning": "Standard", "dur": "3:23", "lyrics": "", "tab": "", "notes": "", "id": "21tb016s", "auto": true}, {"title": "Let There Be Rock", "artist": "AC/DC", "bpm": "128", "key": "A", "tuning": "Standard", "dur": "6:06", "lyrics": "", "tab": "", "notes": "", "id": "e08ei48m", "auto": true}, {"title": "Dirty Deeds Done Dirt Cheap", "artist": "AC/DC", "bpm": "132", "key": "E", "tuning": "Standard", "dur": "4:11", "lyrics": "", "tab": "", "notes": "", "id": "t3qhvdvu", "auto": true}, {"title": "It's a Long Way to the Top", "artist": "AC/DC", "bpm": "95", "key": "A", "tuning": "Standard", "dur": "5:15", "lyrics": "", "tab": "", "notes": "", "id": "nx5l15ye", "auto": true}, {"title": "Rock 'n' Roll Train", "artist": "AC/DC", "bpm": "122", "key": "E", "tuning": "Standard", "dur": "4:21", "lyrics": "", "tab": "", "notes": "", "id": "plpp8s9t", "auto": true}, {"title": "touch to  much", "artist": "AC/DC", "bpm": "106", "key": "A", "tuning": "Standard", "dur": "4:27", "lyrics": "", "tab": "", "notes": "", "id": "tksar5tp", "auto": false}, {"title": "For Those About to Rock (We Salute You)", "artist": "AC/DC", "bpm": "117", "key": "A", "tuning": "Standard", "dur": "5:44", "lyrics": "", "tab": "", "notes": "", "id": "pzoactwy", "auto": true}, {"title": "Jailbreak", "artist": "AC/DC", "bpm": "98", "key": "E", "tuning": "Standard", "dur": "4:42", "lyrics": "", "tab": "", "notes": "", "id": "ilf9ey46", "auto": true}, {"title": "Have a Drink on Me", "artist": "AC/DC", "bpm": "127", "key": "E", "tuning": "Standard", "dur": "3:57", "lyrics": "", "tab": "", "notes": "", "id": "kec4gqn9", "auto": true}, {"title": "Rock and Roll Ain't Noise Pollution", "artist": "AC/DC", "bpm": "154", "key": "A", "tuning": "Standard", "dur": "4:15", "lyrics": "", "tab": "", "notes": "", "id": "k89gf4jl", "auto": true}, {"title": "Problem Child", "artist": "AC/DC", "bpm": "", "key": "E", "tuning": "Standard", "dur": "5:25", "lyrics": "", "tab": "", "notes": "", "id": "tcobi9c7", "auto": true}, {"title": "High Voltage", "artist": "AC/DC", "bpm": "", "key": "A", "tuning": "Standard", "dur": "4:10", "lyrics": "", "tab": "", "notes": "", "id": "rmrk262o", "auto": true}, {"title": "It's a Long Way to the Top (If You Wanna Rock 'n' Roll)", "artist": "AC/DC", "bpm": "95", "key": "A", "tuning": "Standard", "dur": "5:15", "lyrics": "", "tab": "", "notes": "", "id": "r2qvq6ae", "auto": true}, {"title": "Sin City", "artist": "AC/DC", "bpm": "", "key": "", "tuning": "Standard", "dur": "4:41", "lyrics": "", "tab": "", "notes": "", "id": "2kvovmbq", "auto": true}, {"title": "Girls Got Rhythm", "artist": "AC/DC", "bpm": "146", "key": "G", "tuning": "Standard", "dur": "3:24", "lyrics": "", "tab": "", "notes": "", "id": "vyudhgr3", "auto": true}, {"title": "If You Want Blood (You've Got It)", "artist": "AC/DC", "bpm": "", "key": "G", "tuning": "Standard", "dur": "4:37", "lyrics": "", "tab": "", "notes": "", "id": "958tjri6", "auto": true}, {"title": "Who Made Who", "artist": "AC/DC", "bpm": "207", "key": "D", "tuning": "Standard", "dur": "3:27", "lyrics": "", "tab": "", "notes": "", "id": "jmqaip9n", "auto": true}, {"title": "Moneytalks", "artist": "AC/DC", "bpm": "100", "key": "B", "tuning": "Standard", "dur": "3:48", "lyrics": "", "tab": "", "notes": "", "id": "mtkcpq0l", "auto": true}, {"title": "Heatseeker", "artist": "AC/DC", "bpm": "133", "key": "", "tuning": "Standard", "dur": "3:50", "lyrics": "", "tab": "", "notes": "", "id": "73kdxx7q", "auto": true}], "setlists": [{"id": "o5wlkdgg", "name": "test", "date": "2026-12-02", "ids": ["ab0smw24", "t3qhvdvu", "plpp8s9t", "bzpexptt"]}]}, "accoufend": {"songs": [{"title": "Just a Girl", "artist": "No Doubt", "bpm": "135", "key": "F#m", "tuning": "Standard", "dur": "3:29", "lyrics": "", "tab": "", "notes": "", "id": "m5li9yda", "auto": true}, {"title": "Are You Gonna Be My Girl", "artist": "Jet", "bpm": "105", "key": "A", "tuning": "Standard", "dur": "3:34", "lyrics": "", "tab": "", "notes": "", "id": "4v9ynyrn", "auto": true}, {"title": "Beds Are Burning", "artist": "Midnight Oil", "bpm": "", "key": "", "tuning": "Standard", "dur": "4:22", "lyrics": "", "tab": "", "notes": "", "id": "4g69h36b", "auto": true}, {"title": "Hot Stuff", "artist": "Donna Summer", "bpm": "120", "key": "Em", "tuning": "Standard", "dur": "3:50", "lyrics": "", "tab": "", "notes": "", "id": "v6uzp2tm", "auto": true}, {"title": "Walk Like an Egyptian", "artist": "The Bangles", "bpm": "103", "key": "", "tuning": "Standard", "dur": "3:23", "lyrics": "", "tab": "", "notes": "", "id": "lmfjv5l9", "auto": true}, {"title": "God Save the Queen", "artist": "Sex Pistols", "bpm": "142", "key": "A", "tuning": "Standard", "dur": "3:19", "lyrics": "", "tab": "", "notes": "", "id": "4yqvo2ji", "auto": true}, {"title": "Un jour en France", "artist": "Noir Désir", "bpm": "", "key": "", "tuning": "", "dur": "", "lyrics": "", "tab": "", "notes": "", "id": "i0u76vx7", "auto": true}, {"title": "Au cœur de la nuit", "artist": "Téléphone", "bpm": "", "key": "", "tuning": "Standard", "dur": "", "lyrics": "", "tab": "", "notes": "", "id": "5bb0op7w", "auto": true}, {"title": "Un autre monde", "artist": "Téléphone", "bpm": "", "key": "", "tuning": "Standard", "dur": "", "lyrics": "", "tab": "", "notes": "", "id": "7473cwau", "auto": true}, {"title": "Barbès", "artist": "FFF", "bpm": "", "key": "", "tuning": "", "dur": "", "lyrics": "", "tab": "", "notes": "", "id": "ud71a34w", "auto": true}, {"title": "The Bitter End", "artist": "Placebo", "bpm": "", "key": "", "tuning": "", "dur": "3:01", "lyrics": "", "tab": "", "notes": "", "id": "9tbpoqnr", "auto": true}, {"title": "Comme elle vient", "artist": "Noir Désir", "bpm": "", "key": "", "tuning": "", "dur": "", "lyrics": "", "tab": "", "notes": "", "id": "s6mdtgxo", "auto": true}, {"title": "Call Me", "artist": "Blondie", "bpm": "143", "key": "Em", "tuning": "Standard", "dur": "3:32", "lyrics": "", "tab": "", "notes": "", "id": "an7hlvh5", "auto": true}, {"title": "Kids in America", "artist": "Kim Wilde", "bpm": "140", "key": "F#m", "tuning": "Standard", "dur": "3:25", "lyrics": "", "tab": "", "notes": "", "id": "08ur2h5q", "auto": true}, {"title": "Dad' Algorhythm", "artist": "Shaka Ponk", "bpm": "", "key": "", "tuning": "", "dur": "", "lyrics": "", "tab": "", "notes": "", "id": "0yoct0ot", "auto": true}, {"title": "Éteins la lumière", "artist": "Axel Bauer", "bpm": "", "key": "", "tuning": "", "dur": "", "lyrics": "", "tab": "", "notes": "", "id": "etrh3r8s", "auto": true}, {"title": "La Bombe humaine", "artist": "Téléphone", "bpm": "", "key": "", "tuning": "Standard", "dur": "", "lyrics": "", "tab": "", "notes": "", "id": "q39uu654", "auto": true}], "setlists": []}}}</script><script id="appjs">
 {
 const HEAD='<!DOCTYPE html>\n<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Carnet de répèt</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0c0b0d"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">';
+const APP_VERSION='v1.2';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
@@ -148,8 +152,9 @@ function seed(){
 let S=null;try{S=JSON.parse($('#data').textContent)}catch(e){}
 if(!S||!S.bands)S=seed();
 try{const l=JSON.parse(localStorage.getItem('repet-data')||'null');if(l&&l.bands&&(l.savedAt||0)>(S.savedAt||0))S=l}catch(e){}
-let U={band:'crypt',view:'songs',song:null,set:null,pos:0,from:'songs',pane:'lyrics',fs:22,ss:3};
+let U={band:'crypt',view:'songs',song:null,set:null,pos:0,from:'songs',pane:'lyrics',fs:22,ss:3,autoLyrics:true};
 try{Object.assign(U,JSON.parse(localStorage.getItem('repet-ui')||'{}'))}catch(e){}
+if(typeof U.autoLyrics!=='boolean')U.autoLyrics=true;
 function syncBands(){
   if(!S.bands||typeof S.bands!=='object')S.bands={};
   if(!Array.isArray(S.list)){S.list=[];const def={crypt:['Crypt','Tribute AC/DC','#e2241a'],accoufend:['Accoufend','Reprises rock','#1592d6']};Object.keys(S.bands).forEach((k,i)=>{const d=def[k];S.list.push({k,n:d?d[0]:k,d:d?d[1]:'',c:d?d[2]:COLS[i%COLS.length]})})}
@@ -220,6 +225,86 @@ let WL=null;
 async function wake(){try{WL=await navigator.wakeLock.request('screen')}catch(e){}}
 function unwake(){try{WL&&WL.release()}catch(e){}WL=null}
 
+/* ---------- paroles auto (API + presse-papiers au retour) ---------- */
+let LYR_MSG='',LYR_UNDO=null,ARMED_SONG=null;
+const triedApi=new Set();
+function setLyricsNotice(msg,undo){LYR_MSG=msg;LYR_UNDO=undo||null;render()}
+function cleanSynced(txt){return String(txt||'').replace(/^\[\d{2}:\d{2}(?:\.\d{1,3})?\]\s*/gm,'').trim()}
+function looksLikeLyrics(txt){
+  const t=String(txt||'').trim();
+  if(!t||t.length<35)return false;
+  if(/^https?:\/\/\S+$/i.test(t))return false;
+  if(/^paroles\s+/i.test(t)&&t.length<90)return false;
+  return t.split(/\r?\n/).filter(x=>x.trim()).length>=2||t.length>=120;
+}
+async function fetchLyricsApi(s){
+  if(!s||!s.title)return'';
+  const title=s.title.trim(),artist=(s.artist||'').trim();
+  try{
+    const u=new URL('https://lrclib.net/api/get');
+    u.searchParams.set('track_name',title);
+    if(artist)u.searchParams.set('artist_name',artist);
+    const r=await fetch(u.toString(),{signal:AbortSignal.timeout?AbortSignal.timeout(4500):undefined});
+    if(r.ok){const d=await r.json();const txt=(d.plainLyrics||cleanSynced(d.syncedLyrics)||'').trim();if(looksLikeLyrics(txt))return txt}
+  }catch(e){}
+  try{
+    const u=new URL('https://lrclib.net/api/search');
+    u.searchParams.set('q',(title+' '+artist).trim());
+    const r=await fetch(u.toString(),{signal:AbortSignal.timeout?AbortSignal.timeout(4500):undefined});
+    if(r.ok){const arr=await r.json();if(Array.isArray(arr)){
+      const hit=arr.find(x=>looksLikeLyrics(x.plainLyrics||cleanSynced(x.syncedLyrics)));
+      if(hit){const txt=(hit.plainLyrics||cleanSynced(hit.syncedLyrics)||'').trim();if(looksLikeLyrics(txt))return txt}
+    }}
+  }catch(e){}
+  if(artist){
+    try{
+      const r=await fetch(`https://api.lyrics.ovh/v1/${encodeURIComponent(artist)}/${encodeURIComponent(title)}`,{signal:AbortSignal.timeout?AbortSignal.timeout(4500):undefined});
+      if(r.ok){const d=await r.json();const txt=String(d.lyrics||'').replace(/\r\n/g,'\n').trim();if(looksLikeLyrics(txt))return txt}
+    }catch(e){}
+  }
+  return'';
+}
+async function autoFillLyrics(s,{manual=false}={}){
+  if(!s||!s.title)return false;
+  if(!manual&&(!U.autoLyrics||s.lyrics||triedApi.has(s.id)))return false;
+  triedApi.add(s.id);
+  if(manual)setLyricsNotice('Recherche automatique des paroles en cours…');
+  const txt=await fetchLyricsApi(s);
+  if(txt&&!s.lyrics){
+    const prev=s.lyrics;
+    s.lyrics=txt;save();
+    setLyricsNotice('Paroles trouvées automatiquement et enregistrées.',{songId:s.id,prev});
+    return true;
+  }
+  if(manual)setLyricsNotice('Aucune parole trouvée automatiquement : utilise « Paroles (Google) » puis reviens ici.');
+  return false;
+}
+async function tryClipboardLyrics(forceSongId=null){
+  if(!U.autoLyrics)return false;
+  const s=forceSongId?song(forceSongId):curSong();
+  if(!s||(U.view!=='song'&&U.view!=='stage')||s.lyrics)return false;
+  if(!navigator.clipboard||typeof navigator.clipboard.readText!=='function')return false;
+  try{
+    const raw=await navigator.clipboard.readText();
+    const clean=String(raw||'').replace(/\r\n/g,'\n').trim();
+    if(!looksLikeLyrics(clean))return false;
+    const prev=s.lyrics;
+    s.lyrics=clean;ARMED_SONG=null;save();
+    setLyricsNotice('Paroles collées automatiquement depuis le presse-papiers.',{songId:s.id,prev});
+    return true;
+  }catch(e){return false}
+}
+function maybeAutoOnOpen(){
+  const s=curSong();
+  if(!s||(U.view!=='song'&&U.view!=='stage'))return;
+  if(!s.lyrics&&U.autoLyrics){
+    ARMED_SONG=s.id;
+    tryClipboardLyrics(s.id).then(ok=>{if(!ok&&!s.lyrics)autoFillLyrics(s)});
+  }
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)tryClipboardLyrics(ARMED_SONG)});
+window.addEventListener('focus',()=>{tryClipboardLyrics(ARMED_SONG)});
+
 /* ---------- vues ---------- */
 function render(){
   document.documentElement.dataset.band=U.band;
@@ -227,7 +312,7 @@ function render(){
   try{localStorage.setItem('repet-ui',JSON.stringify(U))}catch(e){}
   let body;
   if(U.view==='song'||U.view==='stage')body=songView();else if(U.view==='set')body=setView();else body=listView();
-  root.innerHTML=`<header class="top"><div class="wrap"><div class="brand">Carnet de répèt</div><span class="sync" id="sync">${esc(syncMsg)}</span><nav class="bands" aria-label="Groupe">${BANDS.map(([k,n])=>`<button data-band="${esc(k)}" class="${k===U.band?'on':''}">${esc(n)}</button>`).join('')}<button data-act="newband" aria-label="Créer un groupe" title="Créer un groupe">+</button></nav><button class="btn sm" data-act="backup">Sauvegarde</button></div></header><main class="wrap${U.view==='stage'?' stage':''}">${body}</main>${U.view==='stage'?stageBar():''}`;
+  root.innerHTML=`<header class="top"><div class="wrap"><div class="brand">Carnet de répèt <span class="ver">${APP_VERSION}</span></div><span class="sync" id="sync">${esc(syncMsg)}</span><nav class="bands" aria-label="Groupe">${BANDS.map(([k,n])=>`<button data-band="${esc(k)}" class="${k===U.band?'on':''}">${esc(n)}</button>`).join('')}<button data-act="newband" aria-label="Créer un groupe" title="Créer un groupe">+</button></nav><button class="btn sm" data-act="backup">Sauvegarde</button></div></header><main class="wrap${U.view==='stage'?' stage':''}">${body}</main>${U.view==='stage'?stageBar():''}`;
 }
 function listView(){
   const b=B(),meta=BANDS.find(x=>x[0]===U.band),n=b.songs.length,k=b.setlists.length;
@@ -266,9 +351,10 @@ function songView(){
   const head=stage?`<div class="crumb"><button class="back" data-act="quitstage">← Quitter</button><span class="sn">${esc(x.name)}</span><button class="back" data-act="full">Plein écran</button><span class="pos"><b>${U.pos+1}</b> / ${x.ids.length}</span></div><div class="prog" aria-hidden="true">${x.ids.map((_,i)=>`<i class="${i<U.pos?'d':i===U.pos?'c':''}"></i>`).join('')}</div>`:`<button class="back" data-act="back">← ${U.from==='set'?'Setlist':'Morceaux'}</button>`;
   const p=U.pane,fs=U.fs;
   const body=p==='tab'?(s.tab?`<pre class="tab" style="font-size:${Math.round(fs*.68)}px">${esc(s.tab)}</pre>`:emptyP('tablature')):p==='notes'?(s.notes?`<div class="txt" style="font-size:${fs}px">${esc(s.notes)}</div>`:emptyP('notes')):(s.lyrics?`<div class="txt" style="font-size:${fs}px">${esc(s.lyrics)}</div>`:emptyP('paroles'));
+  const notice=LYR_MSG?`<div class="notice" role="status"><span>${esc(LYR_MSG)}</span>${LYR_UNDO?'<button class="btn sm" data-act="undolyrics">Annuler</button>':''}<button class="btn sm" data-act="clearnotice">OK</button></div>`:'';
   return`${head}<section class="hero"><h1>${esc(s.title)}</h1><p>${esc(s.artist)}</p></section>
   <div class="facts"><div class="fact tempo"><span id="beat" aria-hidden="true"></span><div><b>Tempo</b><span class="num">${s.bpm?esc(s.bpm)+' bpm':'—'}</span></div><button class="btn ${M.on?'acc':''}" data-act="met" ${s.bpm?'':'disabled'}>${M.on?'Stop':'Métronome'}</button></div>
-  <div class="fact"><b>Tonalité</b><span>${esc(s.key||'—')}</span></div><div class="fact"><b>Accordage</b><span>${esc(s.tuning||'—')}</span></div><div class="fact"><b>Durée</b><span class="num">${esc(s.dur||'—')}</span></div></div>${s.auto?'<p class="s">Infos remplies automatiquement : à vérifier à l’oreille (Modifier pour corriger).</p>':''}${links(s)}
+  <div class="fact"><b>Tonalité</b><span>${esc(s.key||'—')}</span></div><div class="fact"><b>Accordage</b><span>${esc(s.tuning||'—')}</span></div><div class="fact"><b>Durée</b><span class="num">${esc(s.dur||'—')}</span></div></div>${s.auto?'<p class="s">Infos remplies automatiquement : à vérifier à l’oreille (Modifier pour corriger).</p>':''}${links(s)}${notice}
   <div class="tools"><div class="seg">${[['lyrics','Paroles'],['tab','Tablature'],['notes','Notes']].map(([k,n])=>`<button data-pane="${k}" class="${p===k?'on':''}">${n}</button>`).join('')}</div>
   <span class="grp"><button class="btn sm" data-act="fs-" aria-label="Texte plus petit">A−</button><button class="btn sm" data-act="fs+" aria-label="Texte plus grand">A+</button></span>
   <span class="grp"><button class="btn sm ${AS.on?'acc':''}" data-act="scroll">${AS.on?'Pause':'Défilement'}</button><button class="btn sm" data-act="ss-" aria-label="Plus lent">−</button><span class="num s" title="Vitesse">${U.ss}</span><button class="btn sm" data-act="ss+" aria-label="Plus rapide">+</button></span>
@@ -281,7 +367,7 @@ function stageBar(){
 
 /* ---------- recherche automatique ---------- */
 const enc=s=>encodeURIComponent((s.title+' '+(s.artist||'')).trim());
-function links(s){const q=enc(s);return`<div class="links"><span class="s">Chercher :</span><a href="https://www.google.com/search?q=${encodeURIComponent('paroles '+s.title+' '+(s.artist||''))}" target="_blank" rel="noopener">Paroles (Google)</a><a href="https://genius.com/search?q=${q}" target="_blank" rel="noopener">Paroles (Genius)</a><a href="https://www.songsterr.com/?pattern=${q}" target="_blank" rel="noopener">Tab (Songsterr)</a><a href="https://www.ultimate-guitar.com/search.php?search_type=title&amp;value=${q}" target="_blank" rel="noopener">Tab / accords (Ultimate Guitar)</a><a href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">Écouter (YouTube)</a></div>`}
+function links(s){const q=enc(s);return`<div class="links"><span class="s">Chercher :</span><a href="https://www.google.com/search?q=${encodeURIComponent('paroles '+s.title+' '+(s.artist||''))}" target="_blank" rel="noopener" data-arm-lyrics="1">Paroles (Google)</a><a href="https://genius.com/search?q=${q}" target="_blank" rel="noopener">Paroles (Genius)</a><a href="https://www.songsterr.com/?pattern=${q}" target="_blank" rel="noopener">Tab (Songsterr)</a><a href="https://www.ultimate-guitar.com/search.php?search_type=title&amp;value=${q}" target="_blank" rel="noopener">Tab / accords (Ultimate Guitar)</a><a href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">Écouter (YouTube)</a><button type="button" class="btn sm ${U.autoLyrics?'acc':''}" data-act="toggleauto" aria-pressed="${U.autoLyrics}">Auto-paroles : ${U.autoLyrics?'ON':'OFF'}</button><button type="button" class="btn sm" data-act="fetchlyrics">Auto API</button></div>`}
 const AF=['artist','bpm','key','tuning','dur'],LBL={artist:'artiste',bpm:'tempo',key:'tonalité',tuning:'accordage',dur:'durée'};
 function askPrompt(list){return'Tu es une base de données musicale pour des musiciens de groupes de reprises. Pour chaque morceau de la liste, donne les infos de la version studio originale la plus connue.\n'+
 'Champs : "title" (recopié tel quel), "artist" (interprète original), "bpm" (tempo, nombre entier), "key" (tonalité en notation anglaise, ex. "A", "Em", "F#m"), "tuning" (accordage guitare : "Standard", "½ ton plus bas", "Drop D"…), "dur" (durée "m:ss").\n'+
@@ -419,7 +505,7 @@ function openEdit(s){
   $('#ef').onsubmit=e=>{e.preventDefault();const fd=new FormData(e.target),o={};
     for(const k of Object.keys(blank()))o[k]=String(fd.get(k)||'');
     o.title=o.title.trim();if(!o.title)return;o.artist=o.artist.trim();o.bpm=o.bpm.replace(/[^\d]/g,'').slice(0,3);o.dur=o.dur.trim().replace(/[.,'h]/,':');
-    if(isNew){o.id=uid();B().songs.push(o);save();closeModal();stopAll();Object.assign(U,{view:'song',song:o.id,from:'songs',pane:'lyrics'});render();scrollTo(0,0)}
+    if(isNew){o.id=uid();B().songs.push(o);save();closeModal();stopAll();Object.assign(U,{view:'song',song:o.id,from:'songs',pane:'lyrics'});render();scrollTo(0,0);maybeAutoOnOpen()}
     else{Object.assign(s,o);s.auto=false;save();closeModal();render()}};
 }
 function openSet(x){
@@ -468,12 +554,17 @@ const A={
   newband:()=>openBand(null),editband:()=>openBand(bandOf(U.band)),
   import:()=>openImport(),
   backup:()=>openBackup(),
-  autoall:()=>autoAll()
+  autoall:()=>autoAll(),
+  toggleauto:()=>{U.autoLyrics=!U.autoLyrics;LYR_MSG='';LYR_UNDO=null;render();if(U.autoLyrics)maybeAutoOnOpen()},
+  fetchlyrics:()=>{const s=curSong();if(s)autoFillLyrics(s,{manual:true})},
+  undolyrics:()=>{if(!LYR_UNDO)return;const s=song(LYR_UNDO.songId);if(s){s.lyrics=LYR_UNDO.prev;save()}LYR_MSG='';LYR_UNDO=null;render()},
+  clearnotice:()=>{LYR_MSG='';LYR_UNDO=null;render()}
 };
-function go(p){stopAll();Object.assign(U,p);render();scrollTo(0,0)}
-function step(d){const x=curSet();if(!x)return;const np=U.pos+d;if(np<0||np>=x.ids.length)return;U.pos=np;AS.on=false;
-  if(M.on){const s=song(x.ids[np]);if(s&&+s.bpm)M.bpm=+s.bpm;else metStop()}render();scrollTo(0,0)}
+function go(p){stopAll();LYR_MSG='';LYR_UNDO=null;Object.assign(U,p);render();scrollTo(0,0);maybeAutoOnOpen()}
+function step(d){const x=curSet();if(!x)return;const np=U.pos+d;if(np<0||np>=x.ids.length)return;U.pos=np;AS.on=false;LYR_MSG='';LYR_UNDO=null;
+  if(M.on){const s=song(x.ids[np]);if(s&&+s.bpm)M.bpm=+s.bpm;else metStop()}render();scrollTo(0,0);maybeAutoOnOpen()}
 root.addEventListener('click',e=>{
+  const a=e.target.closest('a[data-arm-lyrics]');if(a){const s=curSong();if(s)ARMED_SONG=s.id}
   const t=e.target.closest('button');if(!t||t.disabled)return;const d=t.dataset;
   if(d.band){U.q='';go({band:d.band,view:'songs'});return}
   if(d.view){go({view:d.view});return}
@@ -491,7 +582,7 @@ document.addEventListener('keydown',e=>{
   if(U.view==='stage'&&(e.key==='ArrowRight'||e.key==='PageDown')){e.preventDefault();step(1)}
   if(U.view==='stage'&&(e.key==='ArrowLeft'||e.key==='PageUp')){e.preventDefault();step(-1)}
 });
-render();
+render();maybeAutoOnOpen();
 try{const q=new URLSearchParams(location.search);let t=(q.get('text')||q.get('title')||'').trim();if(t){t=t.replace(/\s*https?:\/\/\S+\s*$/,'').replace(/^["“«]\s*([\s\S]*?)\s*["”»]$/,'$1');try{history.replaceState(null,'',location.pathname)}catch(e){}if(t)openShared(t)}}catch(e){}
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 }
