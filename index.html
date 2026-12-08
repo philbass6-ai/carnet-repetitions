@@ -447,7 +447,7 @@ async function itunesSearch(q,more){
   const lim=50,off=more?(MBS.itOff||0)+lim:0;MBS.itOff=off;
   const u=new URL('https://itunes.apple.com/search');
   u.searchParams.set('term',q);u.searchParams.set('media','music');u.searchParams.set('entity','song');u.searchParams.set('limit',String(lim));u.searchParams.set('offset',String(off));
-  const r=await fetch(u.toString(),{signal:AbortSignal.timeout?AbortSignal.timeout(5000):undefined});
+  let r;try{r=await fetch(u.toString(),{signal:AbortSignal.timeout?AbortSignal.timeout(5000):undefined})}catch(e){throw{code:'mbnet'}}
   if(!r.ok)throw{code:'mb'+r.status};
   const d=await r.json(),map=new Map();
   (d.results||[]).forEach(x=>{const t=cleanT(x.trackName);if(!t)return;const ar=String(x.artistName||'').trim(),k=norm(t)+'|'+norm(ar);
